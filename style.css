@@ -1,0 +1,141 @@
+/* Identidade Visual — Fintech EntreNós */
+:root {
+    --cor-fundo-pagina: #f6f8f7;
+    --cor-superficie: #ffffff;
+    --cor-verde-marca: #155238;
+    --cor-verde-escuro-card: #123c29;
+    --cor-texto-principal: #14261c;
+    --cor-texto-secundario: #697870;
+    --cor-borda-suave: #e3e8e5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--cor-fundo-pagina);
+    color: var(--cor-texto-principal);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+}
+
+/* Indicador inferior da aba ativa no cabeçalho */
+.nav-tab-active {
+    position: relative;
+}
+
+.nav-tab-active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background-color: var(--cor-verde-marca);
+}
+
+/* Fundo do card de destaque "Você tem a receber" */
+.card-receber {
+    background-color: var(--cor-verde-escuro-card);
+}
+
+/* Elevação e resposta tátil nos cards interativos */
+.interactive-card {
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.interactive-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -10px rgba(20, 38, 28, 0.12);
+}
+
+.interactive-card:active {
+    transform: translateY(0);
+}
+
+/* Botões circulares de avatares dos participantes */
+.avatar-btn {
+    transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.avatar-btn:hover,
+.avatar-btn:focus-visible {
+    transform: translateY(-2px) scale(1.08);
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--cor-verde-marca);
+    outline: none;
+    z-index: 10;
+}
+
+.avatar-btn:active {
+    transform: scale(0.96);
+}
+
+/* Tooltips informativos puramente em CSS (hover e foco por teclado) */
+.tooltip-trigger {
+    position: relative;
+}
+
+.tooltip-trigger::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background-color: #14261c;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    padding: 5px 9px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+    z-index: 50;
+}
+
+.tooltip-trigger:hover::after,
+.tooltip-trigger:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Menus dropdown nativos (<details> / <summary>) */
+.dropdown-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.dropdown-menu[open] .dropdown-chevron {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu[open] .dropdown-panel {
+    animation: dropdownFadeIn 0.16s ease-out;
+}
+
+@keyframes dropdownFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Remove o botão nativo de limpar (X) do input search para manter o visual limpo */
+input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}

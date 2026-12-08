@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EntreNós — Meus grupos</title>
+
+    <!-- Tipografia Inter (Google Fonts) com fallback nativo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN para abertura direta no navegador -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Folha de estilos separada com tokens e estados interativos -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="min-h-screen antialiased">
+
+    <!-- Barra de Navegação Superior -->
+    <header class="bg-white border-b border-[#e5e9e6] sticky top-0 z-30">
+        <div class="max-w-[1240px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+
+            <!-- Lado Esquerdo: Marca + Aba Ativa -->
+            <div class="flex items-center gap-8 h-full">
+                <a href="#topo"
+                    class="flex items-center gap-2.5 text-[#112a1e] font-bold text-lg tracking-tight rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155238] group">
+                    <span
+                        class="w-8 h-8 rounded-full bg-[#155238] group-hover:bg-[#10402b] text-white flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                        </svg>
+                    </span>
+                    <span>EntreNós</span>
+                </a>
+
+                <nav aria-label="Navegação principal" class="h-full flex items-center">
+                    <a href="#seus-grupos"
+                        class="nav-tab-active h-full inline-flex items-center px-1 text-sm font-semibold text-[#155238] hover:text-[#10402b] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155238]">
+                        Meus grupos
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Lado Direito: Ajuda + Menu Suspenso do Perfil -->
+            <div class="flex items-center gap-3 sm:gap-4">
+                <button type="button" data-tooltip="Central de ajuda e dúvidas" aria-label="Central de ajuda"
+                    class="tooltip-trigger w-8 h-8 rounded-full text-[#66736c] hover:text-[#155238] hover:bg-[#ebf2ee] active:scale-95 flex items-center justify-center transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155238]">
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                </button>
+
+                <!-- Menu Dropdown Nativo do Perfil -->
+                <details class="relative dropdown-menu">
+                    <summary
+                        class="list-none flex items-center gap-2.5 py-1.5 px-2 rounded-full hover:bg-[#f2f5f3] active:scale-[0.98] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155238]">
+                        <span
+                            class="w-8 h-8 rounded-full bg-[#155238] text-white text-xs font-semibold flex items-center justify-center">
+                            M
+                        </span>
+                        <span class="text-sm font-medium text-[#1b2e24]">Marina</span>
+                        <svg class="dropdown-chevron w-3.5 h-3.5 text-[#66736c] transition-transform duration-200"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </summary>
+
+                    <div
+                        class="dropdown-panel absolute right-0 mt-2 w-52 bg-white border border-[#dfe5e1] rounded-xl shadow-lg py-1.5 z-40">
+                        <div class="px-3.5 py-2 border-b border-[#eef1ef]">
+                            <p class="text-xs font-bold text-[#14261c]">Marina Costa</p>
+                            <p class="text-[11px] text-[#697870]">marina@entrenos.app</p>
+                        </div>
+                        <a href="#perfil"
+                            class="block px-3.5 py-2 text-xs text-[#1b2e24] hover:bg-[#f2f5f3] hover:text-[#155238] transition-colors">
+                            Meu perfil e chaves Pix
+                        </a>
+                        <a href="#notificacoes"
+                            class="block px-3.5 py-2 text-xs text-[#1b2e24] hover:bg-[#f2f5f3] hover:text-[#155238] transition-colors">
+                            Preferências de alertas
+                        </a>
+                        <div class="border-t border-[#eef1ef] mt-1 pt-1">
+                            <a href="#sair"
+                                class="block px-3.5 py-2 text-xs font-medium text-red-700 hover:bg-red-50 transition-colors">
+                                Sair da conta
+                            </a>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main id="topo" class="max-w-[1240px] mx-auto px-4 sm:px-8 py-8 sm:py-10">
+
+        <!-- Cabeçalho da Página -->
+        <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-7">
+            <div>
+                <p class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#155238] mb-1">
+                    SUA VISÃO GERAL
+                </p>
+                <h1 class="text-[28px] sm:text-[32px] font-bold text-[#14261c] leading-tight tracking-tight">
+                    Meus grupos
+                </h1>
+                <p class="text-sm text-[#5e6d65] mt-1">
+                    Olá, Marina. Organize o que vocês dividem, sem perder as contas.
+                </p>
+            </div>
+
+            <div class="shrink-0">
+                <button type="button"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#155238] hover:bg-[#10402b] active:scale-[0.98] text-white text-sm font-semibold px-5 py-3 rounded-lg shadow-xs hover:shadow transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#155238] group">
+                    <svg class="w-4 h-4 transition-transform duration-200 group-hover:rotate-90" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                    <span>Criar grupo</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Cards de Resumo Financeiro (Clicáveis) -->
+        <section aria-label="Resumo de saldos" class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+
+            <!-- Card 1: Você tem a receber -->
+            <a href="#grupo-paraty"
+                class="card-receber interactive-card rounded-2xl p-6 sm:p-7 text-white flex items-center justify-between group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#155238]">
+                <div>
+                    <p class="text-xs font-medium text-[#b8d4c5] mb-2">
+                        Você tem a receber
+                    </p>
+                    <p class="text-3xl sm:text-[34px] font-bold tracking-tight leading-none mb-3">
+                        R$ 500,00
+                    </p>
+                    <p class="text-xs text-[#a3c4b3] group-hover:text-white transition-colors">
+                        Acerto líquido em Viagem a Paraty
+                    </p>
+                </div>
+
+                <div class="w-11 h-11 rounded-full bg-[#1c593e] group-hover:bg-[#246b4c] flex items-center justify-center shrink-0 transition-all duration-200 group-hover:scale-105"
+                    aria-hidden="true">
+                    <svg class="w-4 h-4 text-[#a3c4b3] group-hover:text-white transition-transform duration-200 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="17" y1="17" x2="7" y2="7" />
+                        <polyline points="7 17 7 7 17 7" />
+                    </svg>
+                </div>
+            </a>
+
+            <!-- Card 2: Você tem a pagar -->
+            <a href="#seus-grupos"
+                class="interactive-card bg-white border border-[#e3e8e5] hover:border-[#b7c7be] rounded-2xl p-6 sm:p-7 flex items-center justify-between group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#155238]">
+                <div>
+                    <p class="text-xs font-medium text-[#5e6d65] mb-2">
+                        Você tem a pagar
+                    </p>
+                    <p class="text-3xl sm:text-[34px] font-bold text-[#14261c] tracking-tight leading-none mb-3">
+                        R$ 0,00
+                    </p>
+                    <p class="text-xs text-[#6f7d76] group-hover:text-[#14261c] transition-colors">
+                        Nenhuma pendência no acerto líquido
+                    </p>
+                </div>
+
+                <div class="w-11 h-11 rounded-full group-hover:bg-[#f2f5f3] flex items-center justify-center shrink-0 transition-colors"
+                    aria-hidden="true">
+                    <svg class="w-4 h-4 text-[#6f7d76] group-hover:text-[#155238] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="7" y1="17" x2="17" y2="7" />
+                        <polyline points="7 7 17 7 17 17" />
+                    </svg>
+                </div>
+            </a>
+
+        </section>
+
+        <!-- Seção: Seus grupos · 3 -->
+        <section id="seus-grupos" aria-labelledby="titulo-seus-grupos" class="mb-10">
+
+            <!-- Cabeçalho e Filtros da Seção -->
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+                <h2 id="titulo-seus-grupos" class="text-[17px] font-bold text-[#14261c]">
+                    Seus grupos <span class="text-[#5e6d65] font-semibold">· 3</span>
+                </h2>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <!-- Campo de Busca -->
+                    <div class="relative">
+                        <svg class="w-4 h-4 text-[#7d8a83] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <input type="search" placeholder="Buscar grupo" aria-label="Buscar grupo"
+                            class="w-full sm:w-60 bg-white border border-[#dfe5e1] hover:border-[#b7c7be] rounded-lg pl-10 pr-3.5 py-2 text-xs text-[#14261c] placeholder-[#828f88] transition-colors focus:outline-none focus:border-[#155238] focus:ring-2 focus:ring-[#155238]/15">
+                    </div>
+
+                    <!-- Seletor de Filtro Interativo -->
+                    <details class="relative dropdown-menu">
+                        <summary
+                            class="list-none inline-flex items-center justify-between sm:justify-center gap-2 bg-white border border-[#dfe5e1] hover:border-[#b7c7be] hover:bg-[#f7f9f8] active:scale-[0.98] rounded-lg px-3.5 py-2 text-xs font-semibold text-[#155238] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155238]">
+                            <svg class="dropdown-chevron w-3.5 h-3.5 transition-transform duration-200"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                            <span>Todos os grupos</span>
+                        </summary>
+
+                        <div
+                            class="dropdown-panel absolute right-0 mt-1.5 w-48 bg-white border border-[#dfe5e1] rounded-xl shadow-lg py-1.5 z-30">
+                            <button type="button"
+                                class="w-full text-left px-3.5 py-2 text-xs font-semibold text-[#155238] bg-[#f2f7f4] flex items-center justify-between cursor-pointer">
+                                <span>Todos os grupos</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#155238]"></span>
+                            </button>
+                            <button type="button"
+                                class="w-full text-left px-3.5 py-2 text-xs text-[#1b2e24] hover:bg-[#f2f5f3] transition-colors cursor-pointer">
+                                Com saldo a receber
+                            </button>
+                            <button type="button"
+                                class="w-full text-left px-3.5 py-2 text-xs text-[#1b2e24] hover:bg-[#f2f5f3] transition-colors cursor-pointer">
+                                Sem despesas registradas
+                            </button>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Grade Assimétrica dos 3 Grupos -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+                <!-- Grupo 1 (Destaque): Viagem a Paraty -->
+                <article id="grupo-paraty"
+                    class="lg:col-span-6 interactive-card bg-white border border-[#1d6344] rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <!-- Topo do Card -->
+                        <div class="flex items-start justify-between gap-3 mb-5">
+                            <div class="flex items-center gap-3.5">
+                                <button type="button" data-tooltip="Categoria: Viagem e lazer"
+                                    aria-label="Categoria do grupo: Viagem e lazer"
+                                    class="tooltip-trigger w-11 h-11 rounded-xl bg-[#ebf2ee] hover:bg-[#dce8e1] text-[#155238] flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155238]">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <rect x="6" y="7" width="12" height="13" rx="2" />
+                                        <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+                                        <line x1="9" y1="20" x2="9" y2="22" />
+                                        <line x1="15" y1="20" x2="15" y2="22" />
+                                        <line x1="10" y1="11" x2="10" y2="16" />
+                                        <line x1="14" y1="11" x2="14" y2="16" />
+                                    </svg>
+                                </button>
+                                <div>
+                                    <h3 class="text-lg font-bold text-[#14261c] leading-snug">
+                                        <a href="#detalhes-paraty"
+                                            class="hover:text-[#155238] transition-colors focus-visible:outline-none focus-visible:underline">
+                                            Viagem a Paraty
+                                        </a>
+                                    </h3>
+                                    <p class="text-xs text-[#697870] mt-0.5">
+                                        4 participantes · 3 despesas
+                                    </p>
+                                </div>
+                            </div>
+
+                            <button type="button" data-tooltip="Todas as despesas foram conferidas"
+                                class="tooltip-trigger inline-flex items-center px-2.5 py-1 rounded-md bg-[#ebf3ee] hover:bg-[#dcebe2] text-[#155238] text-[11px] font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155238]">
+                                Em dia com os registros
+                            </button>
+                        </div>
+
+                        <!-- Avatares Clicáveis dos Participantes -->
+                        <div class="flex flex-wrap items-center gap-2.5 pb-5 border-b border-[#eaeeec]">
+                            <div class="flex items-center gap-1.5" role="group"
+                                aria-label="Participantes do grupo Viagem a Paraty">
+                                <button type="button" data-tooltip="Marina (Você) · Pagou R$ 800,00"
+                                    aria-label="Marina (Você) — Pagou R$ 800,00"
+                                    class="avatar-btn tooltip-trigger w-7 h-7 rounded-full bg-[#155238] text-white text-[11px] font-semibold flex items-center justify-center cursor-pointer">
+                                    M
+                                </button>
+                                <button type="button" data-tooltip="Lucas · Pagou R$ 240,00"
+                                    aria-label="Lucas — Pagou R$ 240,00"
+                                    class="avatar-btn tooltip-trigger w-7 h-7 rounded-full bg-[#e6efe9] hover:bg-[#155238] text-[#155238] hover:text-white text-[11px] font-semibold flex items-center justify-center cursor-pointer">
+                                    L
+                                </button>
+                                <button type="button" data-tooltip="Ana · Pagou R$ 160,00"
+                                    aria-label="Ana — Pagou R$ 160,00"
+                                    class="avatar-btn tooltip-trigger w-7 h-7 rounded-full bg-[#e6efe9] hover:bg-[#155238] text-[#155238] hover:text-white text-[11px] font-semibold flex items-center justify-center cursor-pointer">
+                                    A
+                                </button>
+                                <button type="button" data-tooltip="Pedro · Sem despesas pagas"
+                                    aria-label="Pedro — Sem despesas pagas"
+                                    class="avatar-btn tooltip-trigger w-7 h-7 rounded-full bg-[#e6efe9] hover:bg-[#155238] text-[#155238] hover:text-white text-[11px] font-semibold flex items-center justify-center cursor-pointer">
+                                    P
+                                </button>
+                            </div>
+                            <span class="text-xs text-[#697870]">
+                                Você, Lucas, Ana e Pedro
+                            </span>
+                        </div>
+
+                        <!-- Valores do Grupo -->
+                        <div class="flex items-end justify-between gap-4 py-5">
+                            <div>
+                                <p class="text-[11px] text-[#697870] mb-1">Total registrado</p>
+                                <p class="text-xl font-bold text-[#14261c]">R$ 1.200,00</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-[11px] text-[#697870] mb-1">Seu saldo líquido</p>
+                                <p class="text-xl font-bold text-[#155238]">+ R$ 500,00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rodapé do Card -->
+                    <div class="flex items-center justify-between gap-3 pt-1">
+                        <span class="text-[11px] text-[#697870]">
+                            Último registro em 08 out. 2026
+                        </span>
+
+                        <a href="#detalhes-paraty"
+                            class="inline-flex items-center gap-2 bg-[#155238] hover:bg-[#10402b] active:scale-[0.97] text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#155238]">
+                            <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                            <span>Ver grupo</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Grupo 2: Casa compartilhada -->
+                <article
+                    class="lg:col-span-3 interactive-card bg-white border border-[#e3e8e5] hover:border-[#b7c7be] rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between mb-5">
+                            <button type="button" data-tooltip="Categoria: Moradia e contas"
+                                aria-label="Categoria: Moradia e contas"
+                                class="tooltip-trigger w-11 h-11 rounded-xl bg-[#f1f4f2] hover:bg-[#e4ebe7] text-[#4c5e54] hover:text-[#155238] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155238]">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                                    <polyline points="9 22 9 12 15 12 15 22" />
+                                </svg>
+                            </button>
+
+                            <!-- Menu de Opções Nativo -->
+                            <details class="relative dropdown-menu">
+                                <summary aria-label="Opções do grupo Casa compartilhada"
+                                    class="list-none text-[#7d8a83] hover:text-[#14261c] hover:bg-[#f2f5f3] rounded-lg p-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155238]">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <circle cx="5" cy="12" r="1.5" />
+                                        <circle cx="12" cy="12" r="1.5" />
+                                        <circle cx="19" cy="12" r="1.5" />
+                                    </svg>
+                                </summary>
+                                <div
+                                    class="dropdown-panel absolute right-0 mt-1 w-44 bg-white border border-[#dfe5e1] rounded-xl shadow-lg py-1.5 z-30">
+                                    <button type="button"
+                                        class="w-full text-left px-3.5 py-2 text-xs text-[#1b2e24] hover:bg-[#f2f5f3] hover:text-[#155238] transition-colors cursor-pointer">
+                                        + Adicionar despesa
+                                    </button>
+                                    <button type="button"
+                                        class="w-full text-left px-3.5 py-2 text-xs text-[#1b2e24] hover:bg-[#f2f5f3] hover:text-[#155238] transition-colors cursor-pointer">
+                                        Convidar participante
+                                    </button>
+                                    <button type="button"
+                                        class="w-full text-left px-3.5 py-2 text-xs text-[#697870] hover:bg-[#f2f5f3] transition-colors cursor-pointer">
+                                        Editar grupo
+                                    </button>
+                                </div>
+                            </details>
+                        </div>
+
+                        <h3 class="text-base font-bold text-[#14261c] leading-snug">
+                            <a href="#casa-compartilhada"
+                                class="hover:text-[#155238] transition-colors focus-visible:outline-none focus-visible:underline">
+                                Casa compartilhada
+                            </a>
+                        </h3>
+                        <p class="text-xs text-[#697870] mt-1 pb-5 border-b border-[#eaeeec]">
+                            3 participantes
+                        </p>
+
+                        <p class="text-xs text-[#697870] pt-5">
+                            Nenhuma despesa registrada.
+                        </p>
+                    </div>
+
+                    <div class="pt-6">
+                        <a href="#casa-compartilhada"
+                            class="inline-flex items-center gap-2 text-xs font-bold text-[#155238] hover:text-[#10402b] py-1 px-1.5 -ml-1.5 rounded-md hover:bg-[#ebf2ee] transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155238]">
+                            <span>Abrir grupo</span>
+                            <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Grupo 3: Café com amigos -->
+                <article
+                    class="lg:col-span-3 interactive-card bg-white border border-[#e3e8e5] hover:border-[#b7c7be] rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between mb-5">
+                            <button type="button" data-tooltip="Categoria: Encontros e alimentação"
+                                aria-label="Categoria: Encontros e alimentação"
+                                class="tooltip-trigger w-11 h-11 rounded-xl bg-[#f1f4f2] hover:bg-[#e4ebe7] text-[#4c5e54] hover:text-[#155238] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155238]">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+                                    <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                                    <line x1="6" y1="1" x2="6" y2="4" />
+                                    <line x1="10" y1="1" x2="10" y2="4" />
+                                    <line x1="14" y1="1" x2="14" y2="4" />
+                                </svg>
+                            </button>
+
+                            <!-- Menu de Opções Nativo -->
+                            <details class="relative dropdown-menu">
+                                <summary aria-label="Opções do grupo Café com amigos"
+                                    class="list-none text-[#7d8a83] hover:text-[#14261c] hover:bg-[#f2f5f3] rounded-lg p-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155238]">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <circle cx="5" cy="12" r="1.5" />
+                                        <circle cx="12" cy="12" r="1.5" />
+                                        <circle cx="19" cy="12" r="1.5" />
+                                    </svg>
+                                </summary>
+                                <div
+                                    class="dropdown-panel absolute right-0 mt-1 w-44 bg-white border border-[#dfe5e1] rounded-xl shadow-lg py-1.5 z-30">
+                                    <button type="button"
+                                        class="w-full text-left px-3.5 py-2 text-xs text-[#1b2e24] hover:bg-[#f2f5f3] hover:text-[#155238] transition-colors cursor-pointer">
+                                        + Adicionar despesa
+                                    </button>
+                                    <button type="button"
+                                        class="w-full text-left px-3.5 py-2 text-xs text-[#1b2e24] hover:bg-[#f2f5f3] hover:text-[#155238] transition-colors cursor-pointer">
+                                        Convidar participante
+                                    </button>
+                                    <button type="button"
+                                        class="w-full text-left px-3.5 py-2 text-xs text-[#697870] hover:bg-[#f2f5f3] transition-colors cursor-pointer">
+                                        Editar grupo
+                                    </button>
+                                </div>
+                            </details>
+                        </div>
+
+                        <h3 class="text-base font-bold text-[#14261c] leading-snug">
+                            <a href="#cafe-amigos"
+                                class="hover:text-[#155238] transition-colors focus-visible:outline-none focus-visible:underline">
+                                Café com amigos
+                            </a>
+                        </h3>
+                        <p class="text-xs text-[#697870] mt-1 pb-5 border-b border-[#eaeeec]">
+                            2 participantes
+                        </p>
+
+                        <p class="text-xs text-[#697870] pt-5">
+                            Nenhuma despesa registrada.
+                        </p>
+                    </div>
+
+                    <div class="pt-6">
+                        <a href="#cafe-amigos"
+                            class="inline-flex items-center gap-2 text-xs font-bold text-[#155238] hover:text-[#10402b] py-1 px-1.5 -ml-1.5 rounded-md hover:bg-[#ebf2ee] transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155238]">
+                            <span>Abrir grupo</span>
+                            <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Seção: Últimos registros (Itens clicáveis) -->
+        <section aria-labelledby="titulo-ultimos-registros">
+            <div class="flex items-center justify-between mb-4">
+                <h2 id="titulo-ultimos-registros" class="text-[17px] font-bold text-[#14261c]">
+                    Últimos registros
+                </h2>
+                <a href="#grupo-paraty"
+                    class="text-xs text-[#697870] hover:text-[#155238] font-medium transition-colors">
+                    Viagem a Paraty
+                </a>
+            </div>
+
+            <div
+                class="bg-white border border-[#e3e8e5] rounded-2xl grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#eef1ef] overflow-hidden">
+
+                <!-- Registro 1: Transporte -->
+                <a href="#registro-transporte"
+                    class="p-5 flex items-center justify-between gap-3 hover:bg-[#f7faf8] active:bg-[#eff5f1] transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#155238]">
+                    <div class="flex items-center gap-3.5">
+                        <span
+                            class="w-9 h-9 rounded-full bg-[#e6efe9] group-hover:bg-[#155238] text-[#155238] group-hover:text-white text-xs font-bold flex items-center justify-center shrink-0 transition-colors">
+                            A
+                        </span>
+                        <div>
+                            <p class="text-sm font-bold text-[#14261c] group-hover:text-[#155238] transition-colors">
+                                Transporte</p>
+                            <p class="text-xs text-[#697870]">Ana pagou · 08 out.</p>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-[#14261c] whitespace-nowrap">
+                        R$ 160,00
+                    </span>
+                </a>
+
+                <!-- Registro 2: Jantar -->
+                <a href="#registro-jantar"
+                    class="p-5 flex items-center justify-between gap-3 hover:bg-[#f7faf8] active:bg-[#eff5f1] transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#155238]">
+                    <div class="flex items-center gap-3.5">
+                        <span
+                            class="w-9 h-9 rounded-full bg-[#e6efe9] group-hover:bg-[#155238] text-[#155238] group-hover:text-white text-xs font-bold flex items-center justify-center shrink-0 transition-colors">
+                            L
+                        </span>
+                        <div>
+                            <p class="text-sm font-bold text-[#14261c] group-hover:text-[#155238] transition-colors">
+                                Jantar</p>
+                            <p class="text-xs text-[#697870]">Lucas pagou · 07 out.</p>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-[#14261c] whitespace-nowrap">
+                        R$ 240,00
+                    </span>
+                </a>s
+
+                <!-- Registro 3: Hospedagem -->
+                <a href="#registro-hospedagem"
+                    class="p-5 flex items-center justify-between gap-3 hover:bg-[#f7faf8] active:bg-[#eff5f1] transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#155238]">
+                    <div class="flex items-center gap-3.5">
+                        <span
+                            class="w-9 h-9 rounded-full bg-[#155238] group-hover:bg-[#10402b] text-white text-xs font-bold flex items-center justify-center shrink-0 transition-colors">
+                            M
+                        </span>
+                        <div>
+                            <p class="text-sm font-bold text-[#14261c] group-hover:text-[#155238] transition-colors">
+                                Hospedagem</p>
+                            <p class="text-xs text-[#697870]">Marina pagou · 06 out.</p>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-[#14261c] whitespace-nowrap">
+                        R$ 800,00
+                    </span>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+</body>
+
+</html>
